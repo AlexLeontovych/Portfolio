@@ -1,5 +1,5 @@
 .footer {
-  border-top: 1px solid var(--line);
+  border-top: 2px dashed #2b1c55;
   padding-block: 2.4rem;
   background: rgba(13, 2, 33, 0.5);
 }
@@ -43,15 +43,21 @@
   place-items: center;
   width: 36px;
   height: 36px;
-  border-radius: 50%;
-  border: 1px solid var(--line);
+  border: 2px solid #2b1c55;
+  background: #0f0526;
   color: var(--cyan);
-  transition: box-shadow var(--t-fast), border-color var(--t-fast), transform var(--t-fast);
+  transition: box-shadow var(--t-fast), border-color var(--t-fast), transform var(--t-fast) var(--ease-snap);
 }
 .top:hover .topIcon {
   border-color: var(--cyan);
-  box-shadow: var(--glow-cyan);
-  transform: translateY(-3px);
+  box-shadow: 3px 3px 0 rgba(0, 229, 255, 0.45), var(--glow-cyan);
+  transform: translateY(-4px);
+  animation: top-hop 0.6s steps(3) infinite alternate;
+}
+@keyframes top-hop {
+  to {
+    transform: translateY(-8px);
+  }
 }
 
 @media (max-width: 560px) {

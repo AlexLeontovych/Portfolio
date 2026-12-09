@@ -22,27 +22,36 @@
   margin-top: 1.6rem;
 }
 
-/* code card */
+/* code card: a pixel terminal window */
 .card {
-  border-radius: var(--radius);
-  background: linear-gradient(160deg, rgba(26, 10, 61, 0.9), rgba(13, 2, 33, 0.9));
-  border: 1px solid var(--line-strong);
-  box-shadow: 0 30px 80px -40px rgba(255, 46, 136, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  position: relative;
+  background: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.018) 0 2px, transparent 2px 4px),
+    linear-gradient(160deg, rgba(26, 10, 61, 0.95), rgba(13, 2, 33, 0.95));
+  border: 2px solid var(--cyan);
+  box-shadow: 8px 8px 0 rgba(0, 229, 255, 0.22), 0 30px 80px -40px rgba(255, 46, 136, 0.5);
   overflow: hidden;
+  transition: transform var(--t-med) var(--ease-out), box-shadow var(--t-med) var(--ease-out);
+}
+.card:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 12px 12px 0 rgba(0, 229, 255, 0.3), 0 0 40px -8px rgba(0, 229, 255, 0.45);
 }
 .cardTop {
   display: flex;
   align-items: center;
   gap: 0.45rem;
-  padding: 0.8rem 1rem;
-  border-bottom: 1px solid var(--line);
-  background: rgba(255, 255, 255, 0.02);
+  padding: 0.75rem 1rem;
+  border-bottom: 2px solid #2b1c55;
+  background: #0f0526;
 }
 .dotR, .dotY, .dotG {
-  width: 11px;
-  height: 11px;
-  border-radius: 50%;
+  width: 10px;
+  height: 10px;
+  transition: transform var(--t-fast) var(--ease-snap), box-shadow var(--t-fast);
 }
+.card:hover .dotR { transform: translateY(-2px); box-shadow: 0 0 8px var(--magenta); }
+.card:hover .dotY { transform: translateY(-2px); box-shadow: 0 0 8px var(--amber); transition-delay: 0.05s; }
+.card:hover .dotG { transform: translateY(-2px); box-shadow: 0 0 8px var(--lime); transition-delay: 0.1s; }
 .dotR { background: var(--magenta); }
 .dotY { background: var(--amber); }
 .dotG { background: var(--lime); }
@@ -71,9 +80,9 @@
   margin-top: clamp(2.5rem, 6vw, 4rem);
 }
 .brandsLabel {
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  letter-spacing: 0.24em;
+  font-family: var(--font-pixel);
+  font-size: 0.55rem;
+  line-height: 1.6;
   text-transform: uppercase;
   color: var(--muted-2);
 }
@@ -112,7 +121,8 @@
 }
 .brand:hover {
   transform: scale(1.12);
-  text-shadow: var(--glow-cyan);
+  -webkit-text-stroke-color: var(--magenta);
+  text-shadow: 4px 4px 0 rgba(255, 46, 136, 0.45), var(--glow-cyan);
 }
 @keyframes scroll-x {
   to {

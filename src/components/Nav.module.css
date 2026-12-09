@@ -6,13 +6,14 @@
   display: flex;
   align-items: center;
   transition: background var(--t-med), border-color var(--t-med), backdrop-filter var(--t-med);
-  border-bottom: 1px solid transparent;
+  border-bottom: 2px solid transparent;
 }
 .scrolled {
-  background: rgba(13, 2, 33, 0.72);
+  background: rgba(13, 2, 33, 0.82);
   backdrop-filter: blur(14px) saturate(140%);
   -webkit-backdrop-filter: blur(14px) saturate(140%);
-  border-bottom-color: var(--line);
+  border-bottom-color: #2b1c55;
+  box-shadow: 0 4px 0 rgba(13, 2, 33, 0.6);
 }
 
 .bar {
@@ -23,35 +24,61 @@
   width: 100%;
 }
 
+/* ---------- desktop menu: pixel tabs with a lit underline ---------- */
 .desktopNav {
   display: flex;
   align-items: center;
-  gap: 0.3rem;
+  gap: 0.25rem;
 }
 .link {
   position: relative;
   display: inline-flex;
   align-items: baseline;
-  gap: 0.4em;
-  padding: 0.5em 0.85em;
-  border-radius: 99px;
+  gap: 0.45em;
+  padding: 0.5em 0.8em;
   font-size: 0.9rem;
   font-weight: 500;
+  white-space: nowrap;
   color: var(--muted);
-  transition: color var(--t-fast), background var(--t-fast);
+  border: 2px solid transparent;
+  transition: color var(--t-fast), background var(--t-fast), border-color var(--t-fast),
+    transform var(--t-fast) var(--ease-snap);
+}
+/* the underline grows from the left in pixel steps */
+.link::after {
+  content: "";
+  position: absolute;
+  left: 0.8em;
+  right: 0.8em;
+  bottom: 2px;
+  height: 2px;
+  background: var(--cyan);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.28s steps(6);
 }
 .link:hover {
   color: var(--text);
+  transform: translateY(-1px);
+}
+.link:hover::after {
+  transform: scaleX(1);
 }
 .linkIdx {
-  font-family: var(--font-mono);
-  font-size: 0.62rem;
+  font-family: var(--font-pixel);
+  font-size: 0.48rem;
   color: var(--cyan);
-  opacity: 0.7;
+  opacity: 0.75;
 }
 .linkActive {
   color: var(--text);
-  background: var(--panel);
+  background: #0f0526;
+  border-color: #2b1c55;
+  box-shadow: 3px 3px 0 rgba(170, 255, 0, 0.35);
+}
+.linkActive::after {
+  background: var(--lime);
+  transform: scaleX(1);
 }
 .linkActive .linkIdx {
   color: var(--lime);
@@ -61,7 +88,7 @@
 .tools {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.55rem;
   margin-left: auto;
 }
 
@@ -70,29 +97,33 @@
   place-items: center;
   width: 38px;
   height: 38px;
-  border-radius: 50%;
   color: var(--cyan);
-  background: var(--panel);
-  border: 1px solid var(--line);
-  transition: color var(--t-fast), box-shadow var(--t-fast), border-color var(--t-fast);
+  background: #0f0526;
+  border: 2px solid #2b1c55;
+  transition: color var(--t-fast), box-shadow var(--t-fast), border-color var(--t-fast),
+    transform var(--t-fast) var(--ease-snap);
 }
 .iconBtn:hover {
-  box-shadow: var(--glow-cyan);
+  transform: translate(-2px, -2px);
   border-color: var(--cyan);
+  box-shadow: 3px 3px 0 rgba(0, 229, 255, 0.45), var(--glow-cyan);
+}
+.iconBtn:active {
+  transform: translate(1px, 1px);
+  box-shadow: none;
 }
 .iconBtnOff {
   color: var(--muted-2);
   opacity: 0.7;
 }
 
-/* admin: icon inside a slowly-rotating neon gradient ring */
+/* admin: a square key whose neon frame cycles through the palette */
 .adminBtn {
   position: relative;
   display: grid;
   place-items: center;
   width: 40px;
   height: 40px;
-  border-radius: 50%;
   color: var(--text);
   isolation: isolate;
   transition: transform var(--t-fast) var(--ease-snap), color var(--t-fast);
@@ -100,23 +131,22 @@
 .adminBtn::before {
   content: "";
   position: absolute;
-  inset: -1.5px;
-  border-radius: 50%;
-  background: conic-gradient(from 0deg, var(--magenta), var(--cyan), var(--lime), var(--violet), var(--magenta));
+  inset: 0;
+  background: linear-gradient(120deg, var(--magenta), var(--cyan), var(--lime), var(--violet), var(--magenta));
+  background-size: 300% 300%;
   z-index: -1;
-  animation: admin-spin 4.5s linear infinite;
+  animation: admin-cycle 4.5s linear infinite;
 }
 .adminBtn::after {
   content: "";
   position: absolute;
-  inset: 1.5px;
-  border-radius: 50%;
+  inset: 2px;
   background: var(--bg-1);
   z-index: -1;
 }
 .adminBtn:hover {
   color: var(--cyan);
-  transform: translateY(-2px) scale(1.06);
+  transform: translate(-2px, -2px);
 }
 .adminBtn:hover::before {
   animation-duration: 1.3s;
@@ -129,9 +159,9 @@
   inset: -3px;
   filter: drop-shadow(0 0 8px var(--cyan));
 }
-@keyframes admin-spin {
+@keyframes admin-cycle {
   to {
-    transform: rotate(360deg);
+    background-position: 300% 0;
   }
 }
 
@@ -139,34 +169,38 @@
   display: none;
   width: 40px;
   height: 40px;
-  border-radius: 10px;
-  border: 1px solid var(--line);
-  background: var(--panel);
+  border: 2px solid #2b1c55;
+  background: #0f0526;
   position: relative;
+  transition: border-color var(--t-fast), box-shadow var(--t-fast);
+}
+.burger:hover {
+  border-color: var(--cyan);
+  box-shadow: 3px 3px 0 rgba(0, 229, 255, 0.4);
 }
 .burger span {
   position: absolute;
-  left: 9px;
-  right: 9px;
-  height: 2px;
+  left: 8px;
+  right: 8px;
+  height: 3px;
   background: var(--text);
-  border-radius: 2px;
-  transition: transform var(--t-med), opacity var(--t-fast);
+  transition: transform var(--t-med) var(--ease-snap), opacity var(--t-fast);
 }
-.burger span:nth-child(1) { top: 13px; }
-.burger span:nth-child(2) { top: 19px; }
-.burger span:nth-child(3) { top: 25px; }
-.burgerOpen span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+.burger span:nth-child(1) { top: 10px; }
+.burger span:nth-child(2) { top: 17px; right: 14px; }
+.burger span:nth-child(3) { top: 24px; }
+.burgerOpen span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
 .burgerOpen span:nth-child(2) { opacity: 0; }
-.burgerOpen span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+.burgerOpen span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
-/* mobile panel */
+/* ---------- mobile panel: a full-screen "select stage" menu ---------- */
 .mobile {
   position: fixed;
   inset: 0;
   /* above the games and the arcade, which sit at 1200 */
   z-index: 1400;
-  background: linear-gradient(160deg, rgba(13, 2, 33, 0.995), rgba(26, 10, 61, 0.995));
+  background: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.02) 0 2px, transparent 2px 4px),
+    linear-gradient(160deg, rgba(13, 2, 33, 0.995), rgba(26, 10, 61, 0.995));
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   display: flex;
@@ -189,35 +223,73 @@
   height: 44px;
   display: grid;
   place-items: center;
-  border-radius: 50%;
-  border: 1px solid var(--line);
+  border: 2px solid #2b1c55;
+  background: #0f0526;
   color: var(--text);
+  transition: border-color var(--t-fast), color var(--t-fast), transform var(--t-fast) var(--ease-snap);
+}
+.mobileClose:hover {
+  border-color: var(--magenta);
+  color: var(--magenta);
+  transform: rotate(90deg);
 }
 .mobile nav {
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
+  gap: 0.5rem;
 }
 .mobileLink {
+  position: relative;
   display: flex;
   align-items: baseline;
-  gap: 0.8rem;
+  gap: 0.9rem;
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: clamp(1.8rem, 9vw, 3rem);
+  font-size: clamp(1.7rem, 8.5vw, 2.8rem);
   color: var(--text);
-  padding: 0.2em 0;
-  border-bottom: 1px solid var(--line);
+  padding: 0.18em 0.3em;
+  border: 2px solid transparent;
+  border-bottom: 2px dashed #2b1c55;
+  transition: color var(--t-fast), transform var(--t-fast) var(--ease-out), border-color var(--t-fast),
+    background var(--t-fast);
+}
+.mobileOpen .mobileLink {
+  animation: mobile-in 0.45s var(--ease-out) both;
+}
+.mobileOpen .mobileLink:nth-child(2) { animation-delay: 0.04s; }
+.mobileOpen .mobileLink:nth-child(3) { animation-delay: 0.08s; }
+.mobileOpen .mobileLink:nth-child(4) { animation-delay: 0.12s; }
+.mobileOpen .mobileLink:nth-child(5) { animation-delay: 0.16s; }
+.mobileOpen .mobileLink:nth-child(6) { animation-delay: 0.2s; }
+.mobileOpen .mobileLink:nth-child(7) { animation-delay: 0.24s; }
+@keyframes mobile-in {
+  from {
+    opacity: 0;
+    transform: translateX(-24px);
+  }
 }
 .mobileLink:hover {
   color: var(--cyan);
+  transform: translateX(8px);
+  border-color: var(--cyan);
+  background: rgba(0, 229, 255, 0.06);
 }
 .mobileIdx {
-  font-family: var(--font-mono);
-  font-size: 0.9rem;
+  font-family: var(--font-pixel);
+  font-size: 0.7rem;
   color: var(--magenta);
 }
 
+@media (max-width: 1180px) {
+  .link {
+    padding: 0.45em 0.5em;
+    font-size: 0.84rem;
+  }
+  .link::after {
+    left: 0.5em;
+    right: 0.5em;
+  }
+}
 @media (max-width: 880px) {
   .desktopNav {
     display: none;

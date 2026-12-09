@@ -84,7 +84,7 @@ h4 {
 :focus-visible {
   outline: 2px solid var(--cyan);
   outline-offset: 3px;
-  border-radius: 4px;
+  border-radius: 0;
 }
 
 /* scrollbar */
@@ -97,7 +97,7 @@ h4 {
 }
 ::-webkit-scrollbar-thumb {
   background: linear-gradient(var(--violet), var(--magenta));
-  border-radius: 99px;
+  border-radius: 0;
   border: 2px solid var(--bg-1);
 }
 
@@ -124,18 +124,27 @@ h4 {
   align-items: center;
   gap: 0.7em;
 }
+/* a pixel block and a dashed fuse, the arcade way of saying "section" */
 .kicker::before {
   content: "";
-  width: 28px;
-  height: 2px;
+  width: 8px;
+  height: 8px;
   background: var(--cyan);
-  box-shadow: var(--glow-cyan);
+  box-shadow: 12px 0 0 rgba(0, 229, 255, 0.55), 24px 0 0 rgba(0, 229, 255, 0.25), var(--glow-cyan);
+  margin-right: 24px;
+  animation: kicker-blink 2.4s steps(1) infinite;
+}
+@keyframes kicker-blink {
+  92% {
+    opacity: 0.2;
+  }
 }
 
 .section-title {
   font-size: clamp(2rem, 5.5vw, 3.6rem);
   margin-top: 0.6rem;
   margin-bottom: clamp(2rem, 5vw, 3.4rem);
+  text-shadow: 4px 4px 0 rgba(255, 46, 136, 0.35);
 }
 
 .gradient-text {
@@ -151,46 +160,76 @@ h4 {
   align-items: center;
   gap: 0.4em;
   padding: 0.3em 0.7em;
-  border-radius: 99px;
+  border-radius: 0;
   font-size: 0.74rem;
   font-family: var(--font-mono);
   letter-spacing: 0.04em;
   color: var(--muted);
-  background: var(--panel);
-  border: 1px solid var(--line);
+  background: #0f0526;
+  border: 2px solid #2b1c55;
   white-space: nowrap;
 }
 
-/* primary / ghost buttons */
+/* primary / ghost buttons: square pixel keys with a hard shadow that press in */
 .btn {
   --btn-bg: var(--grad-main);
+  --btn-shadow: rgba(13, 2, 33, 0.92);
+  position: relative;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.6em;
   padding: 0.85em 1.5em;
-  border-radius: 99px;
+  border-radius: 0;
+  border: 2px solid transparent;
   font-family: var(--font-display);
   font-weight: 700;
   font-size: 0.95rem;
   letter-spacing: 0.01em;
   color: #11021f;
   background: var(--btn-bg);
-  transition: transform var(--t-fast) var(--ease-snap), box-shadow var(--t-med);
+  box-shadow: 4px 4px 0 var(--btn-shadow);
+  transition: transform var(--t-fast) var(--ease-snap), box-shadow var(--t-fast);
   will-change: transform;
 }
+/* light sweep */
+.btn::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  transform: translateX(-130%) skewX(-20deg);
+  pointer-events: none;
+}
 .btn:hover {
-  box-shadow: var(--glow-magenta);
-  transform: translateY(-2px);
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--btn-shadow), var(--glow-magenta);
+}
+.btn:hover::after {
+  animation: btn-sweep 0.6s ease-out;
+}
+.btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--btn-shadow);
+}
+@keyframes btn-sweep {
+  to {
+    transform: translateX(320%) skewX(-20deg);
+  }
 }
 .btn--ghost {
+  --btn-shadow: rgba(0, 229, 255, 0.28);
   color: var(--text);
-  background: var(--panel);
-  border: 1px solid var(--line-strong);
+  background: #0f0526;
+  border-color: #2b1c55;
 }
 .btn--ghost:hover {
   border-color: var(--cyan);
-  box-shadow: var(--glow-cyan);
+  box-shadow: 6px 6px 0 rgba(0, 229, 255, 0.45), var(--glow-cyan);
 }
 
 .sr-only {
@@ -214,7 +253,7 @@ h4 {
   background: var(--cyan);
   color: #04121a;
   padding: 0.6em 1.2em;
-  border-radius: 0 0 12px 12px;
+  border-radius: 0;
   font-weight: 700;
   transition: top var(--t-med);
 }

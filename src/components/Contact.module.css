@@ -10,6 +10,7 @@
   font-size: clamp(2.2rem, 7vw, 4.4rem);
   margin: 0.7rem 0 1rem;
   line-height: 1;
+  text-shadow: 5px 5px 0 rgba(255, 46, 136, 0.35);
 }
 .body {
   max-width: 52ch;
@@ -31,21 +32,42 @@
   width: 100%;
 }
 .social {
+  position: relative;
+  overflow: hidden;
   display: flex;
   align-items: center;
   gap: 0.9rem;
   padding: 1rem 1.1rem;
-  border-radius: var(--radius);
-  border: 1px solid var(--line);
+  border: 2px solid #2b1c55;
   background: var(--panel);
+  box-shadow: 5px 5px 0 rgba(13, 2, 33, 0.9);
   text-align: left;
   transition: transform var(--t-med) var(--ease-out), border-color var(--t-med),
-    box-shadow var(--t-med);
+    box-shadow var(--t-med) var(--ease-out);
+}
+.social::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.14), transparent);
+  transform: translateX(-130%) skewX(-20deg);
+  pointer-events: none;
 }
 .social:hover {
-  transform: translateY(-4px);
+  transform: translate(-4px, -4px);
   border-color: var(--cyan);
-  box-shadow: var(--glow-cyan);
+  box-shadow: 9px 9px 0 rgba(0, 229, 255, 0.35), var(--glow-cyan);
+}
+.social:hover::after {
+  animation: social-sweep 0.7s ease-out;
+}
+@keyframes social-sweep {
+  to {
+    transform: translateX(330%) skewX(-20deg);
+  }
 }
 .socialIcon {
   display: grid;
@@ -53,13 +75,17 @@
   width: 44px;
   height: 44px;
   flex: 0 0 auto;
-  border-radius: 12px;
   color: var(--cyan);
-  background: var(--bg-1);
-  border: 1px solid var(--line);
+  background: #0f0526;
+  border: 2px solid #2b1c55;
+  transition: color var(--t-fast), background var(--t-fast), border-color var(--t-fast),
+    transform var(--t-fast) var(--ease-snap);
 }
 .social:hover .socialIcon {
-  color: var(--lime);
+  color: #0d0221;
+  background: var(--lime);
+  border-color: var(--lime);
+  transform: rotate(-6deg) scale(1.06);
 }
 .socialText {
   display: flex;
@@ -94,6 +120,8 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5em;
+  padding: 0.5em 0.9em;
+  border: 2px dashed #2b1c55;
   font-family: var(--font-mono);
   font-size: 0.84rem;
   color: var(--muted-2);

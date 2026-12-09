@@ -20,12 +20,24 @@
   z-index: 1002;
   width: min(440px, 100%);
   padding: clamp(1.6rem, 5vw, 2.4rem);
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius);
+  border: 2px solid var(--lime);
   background: var(--bg-2);
-  box-shadow: 0 40px 90px -45px #000, var(--glow-magenta);
+  box-shadow: 8px 8px 0 rgba(170, 255, 0, 0.28), 0 40px 90px -45px #000, var(--glow-lime);
   text-align: center;
-  animation: finishPop 0.35s var(--ease-out);
+  animation: finishPop 0.4s var(--ease-snap);
+}
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 6px;
+  background: repeating-linear-gradient(90deg, var(--lime) 0 10px, #11021f 10px 20px);
+  animation: finishFlag 0.8s steps(4) infinite;
+}
+@keyframes finishFlag {
+  to {
+    background-position: 20px 0;
+  }
 }
 @keyframes finishPop {
   from {
@@ -40,18 +52,18 @@
   right: 0.7rem;
   display: grid;
   place-items: center;
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
+  width: 32px;
+  height: 32px;
   color: var(--muted);
-  border: 1px solid var(--line);
-  background: transparent;
+  border: 2px solid #2b1c55;
+  background: #0f0526;
   cursor: pointer;
-  transition: color var(--t-fast), border-color var(--t-fast);
+  transition: color var(--t-fast), border-color var(--t-fast), transform var(--t-fast) var(--ease-snap);
 }
 .close:hover {
-  color: var(--text);
-  border-color: var(--line-strong);
+  color: var(--lime);
+  border-color: var(--lime);
+  transform: rotate(90deg);
 }
 
 .icon {
@@ -60,10 +72,15 @@
   width: 56px;
   height: 56px;
   margin-bottom: 1rem;
-  border-radius: 50%;
-  color: var(--magenta);
-  background: rgba(255, 46, 136, 0.12);
-  border: 1px solid rgba(255, 46, 136, 0.4);
+  color: #11021f;
+  background: var(--lime);
+  box-shadow: 4px 4px 0 rgba(255, 46, 136, 0.55);
+  animation: finishHop 0.9s steps(2) infinite alternate;
+}
+@keyframes finishHop {
+  to {
+    transform: translateY(-4px);
+  }
 }
 
 .title {

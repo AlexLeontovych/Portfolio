@@ -601,7 +601,7 @@
   margin-top: 2.4rem;
 }
 
-/* ---------- modal ---------- */
+/* ---------- modal: a pixel window with a title strip and a hard shadow ---------- */
 .overlay {
   position: fixed;
   inset: 0;
@@ -610,43 +610,68 @@
   /* top-align so tall modals scroll from the top instead of being clipped */
   place-items: start center;
   padding: clamp(1rem, 4vw, 2.5rem);
-  background: rgba(5, 1, 15, 0.78);
+  background: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.015) 0 2px, transparent 2px 4px),
+    rgba(5, 1, 15, 0.82);
   backdrop-filter: blur(8px);
   overflow-y: auto;
 }
 .modal {
   position: relative;
   width: min(720px, 100%);
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--line-strong);
+  border: 2px solid var(--magenta);
   background: linear-gradient(160deg, var(--bg-2), var(--bg));
-  box-shadow: 0 40px 120px -30px rgba(255, 46, 136, 0.5);
+  box-shadow: 10px 10px 0 rgba(255, 46, 136, 0.3), 0 40px 120px -30px rgba(255, 46, 136, 0.55);
   overflow: hidden;
+}
+/* the window's title strip */
+.modal::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 6px;
+  z-index: 4;
+  background: repeating-linear-gradient(90deg, var(--magenta) 0 12px, var(--violet) 12px 24px, var(--cyan) 24px 36px);
+  background-size: 200% 100%;
+  animation: strip-run 6s linear infinite;
+}
+@keyframes strip-run {
+  to {
+    background-position: 36px 0;
+  }
 }
 .modalClose {
   position: absolute;
-  top: 0.9rem;
+  top: 1rem;
   right: 0.9rem;
-  z-index: 3;
+  z-index: 5;
   width: 42px;
   height: 42px;
   display: grid;
   place-items: center;
-  border-radius: 50%;
   color: var(--text);
-  background: rgba(13, 2, 33, 0.6);
-  border: 1px solid var(--line);
-  backdrop-filter: blur(6px);
-  transition: box-shadow var(--t-fast), border-color var(--t-fast);
+  background: rgba(13, 2, 33, 0.85);
+  border: 2px solid #2b1c55;
+  transition: box-shadow var(--t-fast), border-color var(--t-fast), color var(--t-fast),
+    transform var(--t-fast) var(--ease-snap);
 }
 .modalClose:hover {
+  color: var(--magenta);
   border-color: var(--magenta);
-  box-shadow: var(--glow-magenta);
+  box-shadow: 3px 3px 0 rgba(255, 46, 136, 0.5), var(--glow-magenta);
+  transform: rotate(90deg);
 }
 .modalMedia {
   position: relative;
   aspect-ratio: 4 / 3;
   overflow: hidden;
+  border-bottom: 2px solid #2b1c55;
+}
+.modalMedia::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(0deg, rgba(13, 2, 33, 0.14) 0 2px, transparent 2px 4px);
+  pointer-events: none;
 }
 .modalBody {
   padding: clamp(1.2rem, 4vw, 2rem);
@@ -659,31 +684,47 @@
   align-items: center;
   gap: 0.6rem;
 }
+/* the card's kind badge sits on the screenshot; in the window it's inline */
+.modalMeta .cardKind {
+  position: static;
+}
 .modalFav {
   display: inline-flex;
   align-items: center;
-  gap: 0.4em;
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
+  gap: 0.5em;
+  font-family: var(--font-pixel);
+  font-size: 0.5rem;
+  text-transform: uppercase;
   color: var(--amber);
 }
 .modalTitle {
   font-size: clamp(1.4rem, 4vw, 2rem);
   color: var(--text);
+  text-shadow: 3px 3px 0 rgba(255, 46, 136, 0.35);
 }
 .modalFacts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.4rem 2.4rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.6rem;
   margin: 0;
 }
+.modalFacts > div {
+  padding: 0.7rem 0.85rem;
+  background: #0f0526;
+  border: 2px solid #2b1c55;
+  transition: border-color var(--t-fast), transform var(--t-fast) var(--ease-snap);
+}
+.modalFacts > div:hover {
+  border-color: var(--cyan);
+  transform: translateY(-2px);
+}
 .modalFacts dt {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.16em;
+  font-family: var(--font-pixel);
+  font-size: 0.48rem;
+  line-height: 1.5;
   text-transform: uppercase;
-  color: var(--muted-2);
-  margin-bottom: 0.3rem;
+  color: var(--cyan);
+  margin-bottom: 0.45rem;
 }
 .modalFacts dd {
   margin: 0;
@@ -696,17 +737,16 @@
   gap: 0.5em;
 }
 .modalAbout {
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
+  border-top: 2px dashed #2b1c55;
+  border-bottom: 2px dashed #2b1c55;
   padding-block: 1rem;
 }
 .modalAboutTitle {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.16em;
+  font-family: var(--font-pixel);
+  font-size: 0.5rem;
   text-transform: uppercase;
-  color: var(--muted-2);
-  margin-bottom: 0.5rem;
+  color: var(--magenta);
+  margin-bottom: 0.6rem;
 }
 .modalAbout p {
   color: var(--muted);
@@ -756,7 +796,8 @@
   display: grid;
   place-items: center;
   padding: 1.2rem;
-  background: rgba(7, 1, 18, 0.72);
+  background: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.015) 0 2px, transparent 2px 4px),
+    rgba(7, 1, 18, 0.78);
   backdrop-filter: blur(6px);
   animation: noticeFade 0.2s ease;
 }
@@ -765,55 +806,67 @@
     opacity: 0;
   }
 }
+/* a "WARNING" dialog from an old console: amber frame, hard shadow, pops in */
 .notice {
   position: relative;
-  width: min(420px, 100%);
-  padding: clamp(1.5rem, 5vw, 2.2rem);
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius);
+  width: min(440px, 100%);
+  padding: clamp(1.6rem, 5vw, 2.3rem);
+  border: 2px solid var(--amber);
   background: var(--bg-2);
-  box-shadow: 0 40px 90px -45px #000;
+  box-shadow: 8px 8px 0 rgba(255, 184, 0, 0.28), 0 40px 90px -45px #000;
   text-align: center;
-  animation: noticePop 0.3s var(--ease-out);
+  animation: noticePop 0.35s var(--ease-snap);
+}
+.notice::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 6px;
+  background: repeating-linear-gradient(-45deg, var(--amber) 0 10px, #11021f 10px 20px);
 }
 @keyframes noticePop {
   from {
     opacity: 0;
-    transform: translateY(16px) scale(0.97);
+    transform: translateY(16px) scale(0.94);
   }
 }
 .noticeClose {
   position: absolute;
-  top: 0.7rem;
+  top: 0.9rem;
   right: 0.7rem;
   display: grid;
   place-items: center;
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
+  width: 32px;
+  height: 32px;
   color: var(--muted);
-  border: 1px solid var(--line);
-  background: transparent;
+  border: 2px solid #2b1c55;
+  background: #0f0526;
   cursor: pointer;
-  transition: color var(--t-fast), border-color var(--t-fast);
+  transition: color var(--t-fast), border-color var(--t-fast), transform var(--t-fast) var(--ease-snap);
 }
 .noticeClose:hover {
-  color: var(--text);
-  border-color: var(--line-strong);
+  color: var(--amber);
+  border-color: var(--amber);
+  transform: rotate(90deg);
 }
 .noticeIcon {
   display: inline-grid;
   place-items: center;
-  width: 52px;
-  height: 52px;
+  width: 54px;
+  height: 54px;
   margin-bottom: 1rem;
-  border-radius: 50%;
-  color: var(--amber);
-  background: rgba(255, 184, 0, 0.12);
-  border: 1px solid rgba(255, 184, 0, 0.4);
+  color: #11021f;
+  background: var(--amber);
+  box-shadow: 4px 4px 0 rgba(255, 46, 136, 0.55);
+  animation: noticeBlink 1.2s steps(1) infinite;
+}
+@keyframes noticeBlink {
+  50% {
+    box-shadow: 4px 4px 0 rgba(255, 46, 136, 0.55), 0 0 22px rgba(255, 184, 0, 0.7);
+  }
 }
 .noticeTitle {
-  margin: 0 0 0.6rem;
+  margin: 0 0 0.7rem;
   font-size: 1.1rem;
   color: var(--text);
 }
@@ -826,22 +879,47 @@
 .noticeCheck {
   display: inline-flex;
   align-items: center;
-  gap: 0.5em;
+  gap: 0.6em;
   margin-bottom: 1.3rem;
   color: var(--muted);
   font-size: 0.85rem;
   cursor: pointer;
   user-select: none;
 }
+/* a square pixel checkbox */
 .noticeCheck input {
-  width: 16px;
-  height: 16px;
-  accent-color: var(--magenta);
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  border: 2px solid #4a3a7a;
+  background: #0f0526;
   cursor: pointer;
+  transition: border-color var(--t-fast), background var(--t-fast);
+}
+.noticeCheck input::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  background: #11021f;
+  transform: scale(0);
+  transition: transform var(--t-fast) var(--ease-snap);
+}
+.noticeCheck input:checked {
+  border-color: var(--magenta);
+  background: var(--magenta);
+}
+.noticeCheck input:checked::before {
+  transform: scale(1);
+}
+.noticeCheck:hover input {
+  border-color: var(--magenta);
 }
 .noticeActions {
   display: flex;
-  gap: 0.7rem;
+  gap: 0.8rem;
   justify-content: center;
   flex-wrap: wrap;
 }

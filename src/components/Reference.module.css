@@ -2,19 +2,30 @@
   position: relative;
   max-width: 760px;
   margin: clamp(1.6rem, 4vw, 2.4rem) auto 0;
-  padding: clamp(1.6rem, 5vw, 3rem);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
+  padding: clamp(1.8rem, 5vw, 3rem);
+  border: 2px solid var(--violet);
   background: var(--panel);
+  box-shadow: 8px 8px 0 rgba(168, 85, 247, 0.25);
   overflow: hidden;
+  transition: box-shadow var(--t-med) var(--ease-out), transform var(--t-med) var(--ease-out);
 }
-/* neon spine, like a sealed letter edge */
+.letter:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 12px 12px 0 rgba(168, 85, 247, 0.32), 0 0 40px -10px rgba(168, 85, 247, 0.5);
+}
+/* a running pixel strip across the top, like a sealed envelope's edge */
 .letter::before {
   content: "";
   position: absolute;
-  inset: 0 auto 0 0;
-  width: 3px;
-  background: linear-gradient(180deg, var(--magenta), var(--violet), var(--cyan));
+  inset: 0 0 auto 0;
+  height: 6px;
+  background: repeating-linear-gradient(90deg, var(--magenta) 0 12px, var(--violet) 12px 24px, var(--cyan) 24px 36px);
+  animation: letter-strip 6s linear infinite;
+}
+@keyframes letter-strip {
+  to {
+    background-position: 36px 0;
+  }
 }
 
 .letterHead {
@@ -33,6 +44,9 @@
   font-family: var(--font-mono);
   font-size: 0.82rem;
   color: var(--muted);
+  padding: 0.3em 0.7em;
+  border: 2px solid #2b1c55;
+  background: #0f0526;
 }
 
 .salutation {
@@ -55,7 +69,7 @@
   flex-direction: column;
   gap: 0.18rem;
   padding-top: 1.2rem;
-  border-top: 1px solid var(--line);
+  border-top: 2px dashed #2b1c55;
 }
 .signerName {
   display: inline-flex;
