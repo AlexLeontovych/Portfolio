@@ -74,8 +74,8 @@ export const experience: Job[] = [
     id: "anvi",
     company: "ANVI Software Development Teams",
     location: { en: "Israel", ru: "Израиль", uk: "Ізраїль" },
-    period: "01.2026 — now",
-    current: true,
+    period: "01.2026 — 11.2026",
+    current: false,
     employment: { en: "Part-time", ru: "Частичная занятость", uk: "Часткова зайнятість" },
     role: {
       en: "Software Engineer",
@@ -83,9 +83,9 @@ export const experience: Job[] = [
       uk: "Software Engineer",
     },
     summary: {
-      en: "Develop and maintain a video learning platform with Angular, TypeScript, SQL and C# — front-end and back-end features, payment integration, database work, AI-assisted development, encrypted DRM video streaming with Wowza, subscription & access-control logic and legacy-system migration.",
-      ru: "Разрабатываю и поддерживаю платформу видеообучения на Angular, TypeScript, SQL и C# — фронтенд и бэкенд, интеграция платежей, работа с БД, разработка с AI, защищённый DRM-стриминг видео через Wowza, логика подписок и контроля доступа, миграция легаси-системы.",
-      uk: "Розробляю та підтримую платформу відеонавчання на Angular, TypeScript, SQL і C# — фронтенд і бекенд, інтеграція платежів, робота з БД, розробка з AI, захищений DRM-стрімінг відео через Wowza, логіка підписок і контролю доступу, міграція легасі-системи.",
+      en: "Developed and maintained a video learning platform with Angular, TypeScript, SQL and C# — front-end and back-end features, payment integration, database work, AI-assisted development, encrypted DRM video streaming with Wowza, subscription & access-control logic and legacy-system migration.",
+      ru: "Разрабатывал и поддерживал платформу видеообучения на Angular, TypeScript, SQL и C# — фронтенд и бэкенд, интеграция платежей, работа с БД, разработка с AI, защищённый DRM-стриминг видео через Wowza, логика подписок и контроля доступа, миграция легаси-системы.",
+      uk: "Розробляв і підтримував платформу відеонавчання на Angular, TypeScript, SQL і C# — фронтенд і бекенд, інтеграція платежів, робота з БД, розробка з AI, захищений DRM-стрімінг відео через Wowza, логіка підписок і контролю доступу, міграція легасі-системи.",
     },
     bullets: [
       {
