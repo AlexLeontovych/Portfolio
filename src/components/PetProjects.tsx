@@ -352,7 +352,13 @@ export default function PetProjects() {
               data-reveal
               data-reveal-delay={String(0.12 + i * 0.1)}
             >
-              <Poster kind={c.key} />
+              <div className={styles.media}>
+                <Poster kind={c.key} />
+                <span className={styles.stage}>STAGE {String(i + 1).padStart(2, "0")}</span>
+                <span className={styles.pressStart} aria-hidden="true">
+                  PRESS START
+                </span>
+              </div>
               <div className={styles.body}>
                 <h3 className={styles.name}>{c.name}</h3>
                 <p className={styles.desc}>{c.desc}</p>

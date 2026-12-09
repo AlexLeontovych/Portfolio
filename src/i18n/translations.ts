@@ -27,7 +27,7 @@ export const dict = {
     about: {
       title: "About me",
       kicker: "Who I am",
-      body: "I'm a 21-year-old Front-End Developer with nearly 3 years of commercial experience across ad-tech, educational and iGaming projects. My core expertise is JavaScript — building interactive web products, complex GSAP & CSS animations, and games with Vanilla JS, Phaser.js and Pixi.js. I also use AI agents and automation to accelerate delivery while keeping a strong focus on code quality and production-ready implementation.",
+      body: "I'm a 21-year-old Front-End Developer with 4+ years of commercial experience across ad-tech, educational and iGaming projects. My core expertise is JavaScript — building interactive web products, complex GSAP & CSS animations, and games with Vanilla JS, Phaser.js and Pixi.js. I also use AI agents and automation to accelerate delivery while keeping a strong focus on code quality and production-ready implementation.",
       brands_title: "Built for global brands",
     },
     experience: {
@@ -46,11 +46,13 @@ export const dict = {
       education: "Education",
       languages: "Languages",
       ai: "AI skills",
+      edu_active: "In progress",
+      edu_done: "Completed",
     },
     works: {
       title: "Works",
       kicker: "Selected projects",
-      intro: "550+ projects across 4 companies. Each demo is a live creative — please disable your ad-blocker, and if a demo closes itself, reload it once or twice.",
+      intro: "600+ projects across 4 companies. Each demo is a live creative — please disable your ad-blocker, and if a demo closes itself, reload it once or twice.",
       search: "Search by title, tag, company…",
       filters: "Filters",
       sort: "Sort",
@@ -317,7 +319,7 @@ export const dict = {
     about: {
       title: "Обо мне",
       kicker: "Кто я",
-      body: "Мне 21 год, я Front-End разработчик с почти 3-летним коммерческим опытом в ad-tech, образовательных и iGaming проектах. Моя сильная сторона — JavaScript: интерактивные веб-продукты, сложные анимации на GSAP и CSS, игры на Vanilla JS, Phaser.js и Pixi.js. Использую AI-агентов и автоматизацию, чтобы ускорять разработку, сохраняя фокус на качестве кода и готовности к продакшену.",
+      body: "Мне 21 год, я Front-End разработчик с опытом коммерческой разработки 4+ года в ad-tech, образовательных и iGaming проектах. Моя сильная сторона — JavaScript: интерактивные веб-продукты, сложные анимации на GSAP и CSS, игры на Vanilla JS, Phaser.js и Pixi.js. Использую AI-агентов и автоматизацию, чтобы ускорять разработку, сохраняя фокус на качестве кода и готовности к продакшену.",
       brands_title: "Делал для мировых брендов",
     },
     experience: {
@@ -336,11 +338,13 @@ export const dict = {
       education: "Образование",
       languages: "Языки",
       ai: "AI-навыки",
+      edu_active: "В процессе",
+      edu_done: "Завершено",
     },
     works: {
       title: "Работы",
       kicker: "Избранные проекты",
-      intro: "550+ проектов в 4 компаниях. Каждое демо — живой креатив: отключите блокировщик рекламы, и если демо само закрывается — перезагрузите его 1–2 раза.",
+      intro: "600+ проектов в 4 компаниях. Каждое демо — живой креатив: отключите блокировщик рекламы, и если демо само закрывается — перезагрузите его 1–2 раза.",
       search: "Поиск по названию, тегу, компании…",
       filters: "Фильтры",
       sort: "Сортировка",
@@ -607,7 +611,7 @@ export const dict = {
     about: {
       title: "Про мене",
       kicker: "Хто я",
-      body: "Мені 21 рік, я Front-End розробник із майже 3-річним комерційним досвідом в ad-tech, освітніх та iGaming проєктах. Моя сильна сторона — JavaScript: інтерактивні вебпродукти, складні анімації на GSAP і CSS, ігри на Vanilla JS, Phaser.js та Pixi.js. Використовую AI-агентів та автоматизацію, щоб пришвидшувати розробку, зберігаючи фокус на якості коду й готовності до продакшену.",
+      body: "Мені 21 рік, я Front-End розробник з досвідом комерційної розробки 4+ роки в ad-tech, освітніх та iGaming проєктах. Моя сильна сторона — JavaScript: інтерактивні вебпродукти, складні анімації на GSAP і CSS, ігри на Vanilla JS, Phaser.js та Pixi.js. Використовую AI-агентів та автоматизацію, щоб пришвидшувати розробку, зберігаючи фокус на якості коду й готовності до продакшену.",
       brands_title: "Робив для світових брендів",
     },
     experience: {
@@ -626,11 +630,13 @@ export const dict = {
       education: "Освіта",
       languages: "Мови",
       ai: "AI-навички",
+      edu_active: "Триває",
+      edu_done: "Завершено",
     },
     works: {
       title: "Роботи",
       kicker: "Вибрані проєкти",
-      intro: "550+ проєктів у 4 компаніях. Кожне демо — живий креатив: вимкніть блокувальник реклами, і якщо демо саме закривається — перезавантажте його 1–2 рази.",
+      intro: "600+ проєктів у 4 компаніях. Кожне демо — живий креатив: вимкніть блокувальник реклами, і якщо демо саме закривається — перезавантажте його 1–2 рази.",
       search: "Пошук за назвою, тегом, компанією…",
       filters: "Фільтри",
       sort: "Сортування",

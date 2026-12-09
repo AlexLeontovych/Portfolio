@@ -1,16 +1,20 @@
-import { Star } from "../Icons";
+import type { CSSProperties } from "react";
 import styles from "./works.module.css";
 
-/** Complexity meter 1..5. */
+/** Complexity meter 1..5, drawn as five square lamps. */
 export default function Stars({ value, label }: { value: number; label?: string }) {
   return (
-    <span className={styles.stars} title={`${label ?? "Complexity"}: ${value}/5`} aria-label={`${label ?? "Complexity"} ${value} of 5`}>
+    <span
+      className={styles.stars}
+      role="img"
+      title={`${label ?? "Complexity"}: ${value}/5`}
+      aria-label={`${label ?? "Complexity"} ${value} of 5`}
+    >
       {Array.from({ length: 5 }, (_, i) => (
-        <Star
+        <span
           key={i}
-          width={13}
-          height={13}
-          className={i < value ? styles.starOn : styles.starOff}
+          className={`${styles.pip} ${i < value ? styles.pipOn : ""}`}
+          style={{ "--i": i } as CSSProperties}
           aria-hidden="true"
         />
       ))}

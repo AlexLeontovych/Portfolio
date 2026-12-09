@@ -8,7 +8,7 @@ import { useReducedMotion } from "../../lib/motionPref";
 import WorkCard from "./WorkCard";
 import WorkModal from "./WorkModal";
 import AdBlockNotice from "./AdBlockNotice";
-import { Search, Star, Close } from "../Icons";
+import { Star, Close } from "../Icons";
 import styles from "./works.module.css";
 
 const PAGE = 12;
@@ -48,6 +48,15 @@ export default function Works() {
     () => uniq(allWorks.map((w) => w.brand).filter((b): b is string => Boolean(b))).sort(),
     [allWorks]
   );
+  // how many works each company / category holds, shown on its filter chip
+  const countBy = useMemo(() => {
+    const by = (key: "company" | "kind") => {
+      const m = new Map<string, number>();
+      allWorks.forEach((w) => m.set(w[key], (m.get(w[key]) ?? 0) + 1));
+      return m;
+    };
+    return { company: by("company"), kind: by("kind") };
+  }, [allWorks]);
   const allTags = useMemo(() => {
     const counts = new Map<string, number>();
     allWorks.forEach((w) => w.tags.forEach((tg) => counts.set(tg, (counts.get(tg) ?? 0) + 1)));
@@ -158,7 +167,7 @@ export default function Works() {
         <div className={styles.controls} data-reveal>
           <div className={styles.row}>
             <label className={styles.searchBox}>
-              <Search width={18} height={18} />
+              <span className={styles.prompt} aria-hidden="true">&gt;</span>
               <input
                 type="search"
                 value={searchInput}
@@ -195,11 +204,11 @@ export default function Works() {
           <div className={styles.facet}>
             <span className={styles.facetLabel}>{t("works.company")}</span>
             <div className={styles.facetChips}>
-              <FacetChip active={company === "all"} onClick={() => setCompany("all")}>
+              <FacetChip active={company === "all"} onClick={() => setCompany("all")} count={allWorks.length}>
                 {t("works.all")}
               </FacetChip>
               {companies.map((c) => (
-                <FacetChip key={c} active={company === c} onClick={() => setCompany(c)}>
+                <FacetChip key={c} active={company === c} onClick={() => setCompany(c)} count={countBy.company.get(c)}>
                   {c}
                 </FacetChip>
               ))}
@@ -209,11 +218,11 @@ export default function Works() {
           <div className={styles.facet}>
             <span className={styles.facetLabel}>{t("works.category")}</span>
             <div className={styles.facetChips}>
-              <FacetChip active={kind === "all"} onClick={() => setKind("all")}>
+              <FacetChip active={kind === "all"} onClick={() => setKind("all")} count={allWorks.length}>
                 {t("works.all")}
               </FacetChip>
               {kinds.map((k) => (
-                <FacetChip key={k} active={kind === k} onClick={() => setKind(k)}>
+                <FacetChip key={k} active={kind === k} onClick={() => setKind(k)} count={countBy.kind.get(k)}>
                   {k}
                 </FacetChip>
               ))}
@@ -296,11 +305,13 @@ function FacetChip({
   onClick,
   children,
   variant = "solid",
+  count,
 }: {
   active: boolean;
   onClick: () => void;
   children: React.ReactNode;
   variant?: "solid" | "tag";
+  count?: number;
 }) {
   return (
     <button
@@ -312,6 +323,7 @@ function FacetChip({
       onClick={onClick}
     >
       {children}
+      {count !== undefined && <span className={styles.facetCount}>{count}</span>}
     </button>
   );
 }

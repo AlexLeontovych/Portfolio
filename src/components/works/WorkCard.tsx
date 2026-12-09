@@ -19,7 +19,7 @@ export default function WorkCard({
   const isAdmin = useAuth();
 
   return (
-    <article className={styles.card}>
+    <article className={styles.card} data-kind={work.kind}>
       {/* favourite: an admin-only toggle; visitors see just the badge.
           Lives outside the card-open button so its click stays separate. */}
       {isAdmin ? (
