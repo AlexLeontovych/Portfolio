@@ -1,5 +1,47 @@
 [
   {
+    "id": "amigo-regal-joker",
+    "url": "https://amigogaming.com/ru/games/regal-joker#demoStart",
+    "title": "Regal Joker — Slot Game",
+    "company": "Amigo Gaming",
+    "platform": "Amigo Gaming",
+    "kind": "Game",
+    "complexity": 5,
+    "tags": [
+      "Slot Game"
+    ],
+    "favourite": true,
+    "thumb": "./shots/amigo-regal-joker.jpg"
+  },
+  {
+    "id": "amigo-3-tiki-kingdom",
+    "url": "https://amigogaming.com/ru/games/3-tiki-kingdom#demoStart",
+    "title": "3 Tiki Kingdom — Slot Game",
+    "company": "Amigo Gaming",
+    "platform": "Amigo Gaming",
+    "kind": "Game",
+    "complexity": 5,
+    "tags": [
+      "Slot Game"
+    ],
+    "favourite": true,
+    "thumb": "./shots/amigo-3-tiki-kingdom.jpg"
+  },
+  {
+    "id": "amigo-spooky-sweets",
+    "url": "https://amigogaming.com/ru/games/spooky-sweets#demoStart",
+    "title": "Spooky Sweets — Slot Game",
+    "company": "Amigo Gaming",
+    "platform": "Amigo Gaming",
+    "kind": "Game",
+    "complexity": 5,
+    "tags": [
+      "Slot Game"
+    ],
+    "favourite": true,
+    "thumb": "./shots/amigo-spooky-sweets.jpg"
+  },
+  {
     "id": "amigo-88-ace-royale",
     "url": "https://amigogaming.com/ru/games/88-ace-royale#demoStart",
     "title": "88 Ace Royale — Slot Game",
