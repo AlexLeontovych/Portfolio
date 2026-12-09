@@ -66,9 +66,9 @@ const INVULN_TIME = 1.2; // post-rewind mercy window
 const MILESTONES: [string, string][] = [
   ["2023", "FIRST COMMIT"],
   ["2024", "PERION AD-TECH"],
-  ["550+", "CREATIVES SHIPPED"],
+  ["600+", "PROJECTS SHIPPED"],
   ["2026", "AMIGO GAMING"],
-  ["3+ YRS", "STILL DRIVING"],
+  ["4+ YRS", "STILL DRIVING"],
 ];
 const MILESTONE_VSEGS = [350, 850, 1400, 1950, 2500];
 const GATE_VSEG = 3000; // ~50-55s in: the "YOUR COMPANY HERE?" finish gate

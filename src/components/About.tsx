@@ -61,7 +61,7 @@ export default function About() {
                 {"\n"}  core: <Arr items={["JS", "TS", "React"]} />,
                 {"\n"}  web: <Arr items={["HTML5", "CSS3", "SASS/SCSS"]} />,
                 {"\n"}  fx: <Arr items={["GSAP", "Phaser.js", "Pixi.js", "Canvas"]} />,
-                {"\n"}  shipped: <span className={styles.num}>550+</span>,
+                {"\n"}  shipped: <span className={styles.num}>600+</span>,
                 {"\n"}
                 {"}"};
               </code>

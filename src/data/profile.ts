@@ -8,14 +8,14 @@ import type { Localized } from "./types";
 export const profile = {
   name: "Oleksandr Leontovych",
   handle: "@Alex_Leontovych",
-  email: "sasaleontovic@gmail.com",
+  email: "oleksandrleontovych05@gmail.com",
   // Portrait shown in the hero. Replace public/portrait.jpg to change it.
   photo: "./portrait.jpg",
   links: {
     linkedin: "https://www.linkedin.com/in/alexleontovych/",
     telegram: "https://t.me/Alex_Leontovych",
     github: "https://github.com/alexleontovych", // ← verify / change me
-    email: "mailto:sasaleontovic@gmail.com",
+    email: "mailto:oleksandrleontovych05@gmail.com",
   },
   role: {
     en: "Front-End Developer / JS Game Developer",
@@ -37,7 +37,7 @@ export const profile = {
 /** Hero headline stats. `label` is localized, `value` is language-neutral. */
 export const stats: { value: string; label: Localized }[] = [
   {
-    value: "550+",
+    value: "600+",
     label: {
       en: "Projects shipped",
       ru: "Реализованных проектов",
@@ -45,7 +45,7 @@ export const stats: { value: string; label: Localized }[] = [
     },
   },
   {
-    value: "3+",
+    value: "4+",
     label: {
       en: "Years in commercial dev",
       ru: "Года в коммерческой разработке",
